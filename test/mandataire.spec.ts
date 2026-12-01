@@ -48,6 +48,10 @@ class Mandataire extends Mandatairifiable {
   envoyerMessageÀIpa(message: MessagePourIpa): void {
     this.ipa.gérerMessage(message);
   }
+
+  estFermé(): boolean {
+    return false;
+  }
 }
 
 describe("Mandataire Constellation", () => {

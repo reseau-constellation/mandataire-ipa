@@ -68,8 +68,12 @@ export abstract class Mandatairifiable extends Callable {
   }>;
   tâches: { [key: string]: Tâche };
 
+  fermé: boolean;
+
   constructor() {
     super();
+
+    this.fermé = false;
 
     this.événements = new TypedEmitter<ÉvénementsMandataire>();
     this.événementsInternes = new TypedEmitter<{
@@ -174,7 +178,7 @@ export abstract class Mandatairifiable extends Callable {
       };
 
       const lorsqueRetour = lorsque(this.événementsInternes, idRetour);
-      this.envoyerMessageÀIpa(messageRetour);
+      this.envoyerMessageSiPasFermé(messageRetour);
 
       const retour = await lorsqueRetour;
       if (retour.type === "erreur") {
@@ -206,7 +210,7 @@ export abstract class Mandatairifiable extends Callable {
 
     const lorsqueRetour = lorsque(this.événementsInternes, idRequête);
 
-    this.envoyerMessageÀIpa(message);
+    this.envoyerMessageSiPasFermé(message);
 
     const retour = await lorsqueRetour;
 
@@ -250,7 +254,7 @@ export abstract class Mandatairifiable extends Callable {
 
     const lorsqueRetour = lorsque(this.événementsInternes, idRequête);
 
-    this.envoyerMessageÀIpa(message);
+    this.envoyerMessageSiPasFermé(message);
 
     const retour = await lorsqueRetour;
     if (retour.type === "action") {
@@ -297,7 +301,27 @@ export abstract class Mandatairifiable extends Callable {
     delete this.tâches[idRequête];
   }
 
+  envoyerMessageSiPasFermé(message: MessagePourIpa): void {
+    if (this.estFermé()) {
+      const messageErreur: MessageErreurDIpa = {
+        type: "erreur",
+        erreur: "L'appli est fermée",
+        idRequête:
+          message.type === "retour" ? message.idRetour : message.idRequête,
+        codeErreur: ERREUR_APPLI_FERMÉE,
+      };
+      this.recevoirMessageDIpa(messageErreur);
+    } else {
+      this.envoyerMessageÀIpa(message);
+    }
+    if (message.fonction === "fermer") this.fermé = true;
+  }
+
   abstract envoyerMessageÀIpa(message: MessagePourIpa): void;
+
+  estFermé(): boolean {
+    return this.fermé;
+  }
 
   async recevoirMessageDIpa(message: MessageDIpa): Promise<void> {
     const { type } = message;
