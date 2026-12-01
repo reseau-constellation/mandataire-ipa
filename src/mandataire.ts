@@ -184,8 +184,7 @@ export abstract class Mandatairifiable extends Callable {
             idRequête,
             code: retour.codeErreur || ERREUR_EXÉCUTION_IPA,
           });
-      }
-      if (retour.type !== "confirmation") {
+      } else if (retour.type !== "confirmation") {
         this.erreur({
           erreur: `Type de retour ${JSON.stringify(retour)} non reconnu.`,
           idRequête,
