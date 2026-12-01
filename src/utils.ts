@@ -1,5 +1,5 @@
 import {
-  TypedEmitter,
+  type TypedEmitter,
   type ListenerSignature,
   type DefaultListener,
 } from "tiny-typed-emitter";

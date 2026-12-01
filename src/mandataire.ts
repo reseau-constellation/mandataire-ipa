@@ -14,6 +14,7 @@ import type {
   MessageSuivrePrêtDIpa,
 } from "./messages.ts";
 import {
+  ERREUR_APPLI_FERMÉE,
   ERREUR_EXÉCUTION_IPA,
   ERREUR_FONCTION_MANQUANTE,
   ERREUR_FORMAT_ARGUMENTS,
@@ -177,11 +178,12 @@ export abstract class Mandatairifiable extends Callable {
 
       const retour = await lorsqueRetour;
       if (retour.type === "erreur") {
-        this.erreur({
-          erreur: retour.erreur,
-          idRequête,
-          code: retour.codeErreur || ERREUR_EXÉCUTION_IPA,
-        });
+        if (retour.codeErreur !== ERREUR_APPLI_FERMÉE)
+          this.erreur({
+            erreur: retour.erreur,
+            idRequête,
+            code: retour.codeErreur || ERREUR_EXÉCUTION_IPA,
+          });
       }
       if (retour.type !== "confirmation") {
         this.erreur({

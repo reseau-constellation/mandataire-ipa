@@ -6,3 +6,4 @@ export const ERREUR_PAS_UNE_FONCTION = "pasUneFonction";
 export const ERREUR_EXÉCUTION_IPA = "exécutionIpa";
 export const ERREUR_INIT_IPA = "initIpa";
 export const ERREUR_INIT_IPA_DÉJÀ_LANCÉ = "initIpaDéjàLancé";
+export const ERREUR_APPLI_FERMÉE = "appliFermée";
