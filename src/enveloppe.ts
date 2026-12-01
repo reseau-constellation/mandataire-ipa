@@ -18,6 +18,11 @@ import {
   ERREUR_PAS_UNE_FONCTION,
 } from "./codes.ts";
 
+type FonctionRetour = {
+  oublier: Oublier;
+  [key: string]: (...args: unknown[]) => Promise<void>;
+};
+
 export class EnveloppeAppli<T extends Appli = Appli> {
   appli?: T;
   créerAppli: () => T;
@@ -26,9 +31,7 @@ export class EnveloppeAppli<T extends Appli = Appli> {
   _messagesEnAttente: MessagePourIpa[];
   prêt: boolean;
   dicFRetourSuivi: {
-    [key: string]: { fOublier: Oublier } & {
-      [key: string]: (...args: unknown[]) => Promise<void>;
-    };
+    [key: string]: FonctionRetour;
   };
 
   fsMessages: { [clef: string]: (m: MessageDIpa) => void };
@@ -169,14 +172,9 @@ export class EnveloppeAppli<T extends Appli = Appli> {
         args[nomArgFonction] = fFinale;
 
         try {
-          const retour = (await fonctionIPA(args)) as
-            | Oublier
-            | {
-                fOublier: Oublier;
-                [key: string]: (...args: unknown[]) => Promise<void>;
-              };
+          const retour = (await fonctionIPA(args)) as Oublier | FonctionRetour;
           const retourFinal =
-            typeof retour === "function" ? { fOublier: retour } : retour;
+            typeof retour === "function" ? { oublier: retour } : retour;
 
           this.dicFRetourSuivi[idRequête] = retourFinal;
           const messageRetour: MessageSuivrePrêtDIpa = {
@@ -230,7 +228,7 @@ export class EnveloppeAppli<T extends Appli = Appli> {
         const { idRequête, idRetour, fonction, args } = message;
         const retour = this.dicFRetourSuivi[idRequête];
 
-        if (fonction === "fOublier") delete this.dicFRetourSuivi[idRequête];
+        if (fonction === "oublier") delete this.dicFRetourSuivi[idRequête];
         if (retour) {
           try {
             await retour[fonction](args);

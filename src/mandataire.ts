@@ -199,7 +199,7 @@ export abstract class Mandatairifiable extends Callable {
     };
     this.tâches[idRequête] = tâche;
 
-    const fOublierTâche = async () => {
+    const oublierTâche = async () => {
       await this.oublierTâche(idRequête);
     };
 
@@ -222,7 +222,7 @@ export abstract class Mandatairifiable extends Callable {
       if (fonctions && fonctions[0]) {
         const retour: { [key: string]: (...args: unknown[]) => Promise<void> } =
           {
-            fOublier: fOublierTâche,
+            oublier: oublierTâche,
           };
         for (const f of fonctions) {
           retour[f] = async (...args: unknown[]) => {
@@ -232,7 +232,7 @@ export abstract class Mandatairifiable extends Callable {
         return retour;
       }
     }
-    return fOublierTâche;
+    return oublierTâche;
   }
 
   async appelerFonctionAction<T>(
@@ -292,7 +292,7 @@ export abstract class Mandatairifiable extends Callable {
 
   async oublierTâche(idRequête: string): Promise<void> {
     const tâche = this.tâches[idRequête];
-    if (tâche) await tâche.fRetour("fOublier");
+    if (tâche) await tâche.fRetour("oublier");
     delete this.tâches[idRequête];
   }
 
