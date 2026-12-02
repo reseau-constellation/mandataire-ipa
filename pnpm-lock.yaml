@@ -41,7 +41,7 @@ importers:
         version: 10.0.1(eslint@10.16.0(supports-color@10.2.2))
       '@helia/libp2p':
         specifier: ^2.1.5
-        version: 2.1.5(react-native@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 2.2.0(supports-color@10.2.2)
       '@orbitdb/core':
         specifier: ^4.0.0
         version: 4.0.1
@@ -1275,6 +1275,9 @@ packages:
 
   '@helia/libp2p@2.1.5':
     resolution: {integrity: sha512-DvzNxXes/WoOseUdGKH/lynpWEVr750X0+Dp6ZMr7KW4GyVtcacfnctyFCFLHXcZDSGra8OFcW375t62uXcm5Q==}
+
+  '@helia/libp2p@2.2.0':
+    resolution: {integrity: sha512-sgTSPGLhJvORztRU/wfkJddrVrL25bVtWdLbjUXmeOVJVyguwOWWglBLNG+8DKaFRvujObEmoEpizSC8Ub409g==}
 
   '@helia/trustless-gateway-client@1.0.7':
     resolution: {integrity: sha512-xmPrGUCqxQ3Fhvy3lFcFsuyixbPA9WDvYJfa8MjQ0NZuQRpL5ogMfSUnr9ey9NYYQTjY36cTM4L7bqPBwxngVw==}
@@ -9059,6 +9062,45 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - react-native
+      - supports-color
+      - utf-8-validate
+
+  '@helia/libp2p@2.2.0(supports-color@10.2.2)':
+    dependencies:
+      '@helia/delegated-routing-client': 1.0.7
+      '@helia/delegated-routing-v1-http-api-client': 9.0.2
+      '@helia/interface': 7.1.2
+      '@ipshipyard/libp2p-auto-tls': 2.0.2(supports-color@10.2.2)
+      '@libp2p/autonat': 3.0.33
+      '@libp2p/bootstrap': 12.0.37
+      '@libp2p/circuit-relay-v2': 4.2.18
+      '@libp2p/config': 1.1.40
+      '@libp2p/dcutr': 3.0.33
+      '@libp2p/http': 2.0.6
+      '@libp2p/identify': 4.1.19
+      '@libp2p/interface': 3.4.0
+      '@libp2p/kad-dht': 16.4.10
+      '@libp2p/keychain': 6.1.10
+      '@libp2p/mdns': 12.0.37
+      '@libp2p/mplex': 12.0.37
+      '@libp2p/noise': 17.0.8
+      '@libp2p/peer-id': 6.0.18
+      '@libp2p/ping': 3.1.18
+      '@libp2p/tcp': 11.0.33
+      '@libp2p/tls': 3.1.15
+      '@libp2p/upnp-nat': 4.0.33
+      '@libp2p/webrtc': 7.0.3
+      '@libp2p/websockets': 10.1.26
+      '@libp2p/yamux': 8.0.8
+      '@multiformats/multiaddr': 13.0.3
+      it-foreach: 2.1.7
+      it-map: 3.1.6
+      libp2p: 3.5.2
+      multiformats: 14.0.8
+      uint8arrays: 6.1.1
+    transitivePeerDependencies:
+      - bufferutil
+      - react-native-webrtc
       - supports-color
       - utf-8-validate
 
