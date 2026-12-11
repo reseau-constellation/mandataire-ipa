@@ -26,7 +26,7 @@ importers:
         version: 1.1.2
       '@constl/ipa':
         specifier: ^2.0.3
-        version: 2.0.10(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 2.0.11(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       '@constl/orbit-db-types':
         specifier: ^2.0.6
         version: 2.0.6
@@ -554,8 +554,8 @@ packages:
     resolution: {integrity: sha512-XE/leQ9kJrR12shryt88L3mDQP4rpm2MSUPhwP0loVqYIhV/wIilpjMwF/1cSM1A5e6C1lZYzb1VK8zeJyWcKQ==}
     engines: {node: '>=20'}
 
-  '@constl/ipa@2.0.10':
-    resolution: {integrity: sha512-A4+HF4mnX1QU3h3s3y2cPg9M/vnp/IQMac5HyJ51MN1ltPsk9fgQFsPtC9u2IfXKYeYBMEM3jRmQx7e0db5bpg==}
+  '@constl/ipa@2.0.11':
+    resolution: {integrity: sha512-U/O36BRzkwllBjO7gk0n18ivEKgElXBmyFJKTCaQSa++QqiKPHB1ff9GOUDbySMCk8DDBK6PBem1/LIQaIolaw==}
     engines: {node: '>=20'}
 
   '@constl/mandataire@3.3.3':
@@ -7806,7 +7806,7 @@ snapshots:
     dependencies:
       genversion: 3.2.0
 
-  '@constl/ipa@2.0.10(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@constl/ipa@2.0.11(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@chriscdn/promise-semaphore': 4.0.2
       '@constl/bohr-db': 2.3.1(supports-color@10.2.2)
