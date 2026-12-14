@@ -16,7 +16,7 @@
   "types": "./dist/index.d.ts",
   "exports": "./dist/index.js",
   "scripts": {
-    "nettoyer": "rimraf dist",
+    "nettoyer": "rimraf dist && rimraf tsconfig.build.tsbuildinfo",
     "compiler": "pnpm versioner && pnpm formatter && pnpm nettoyer && pnpm tsc -p tsconfig.json",
     "compiler:prod": "pnpm versioner && pnpm formatter && pnpm nettoyer && pnpm tsc -p tsconfig.build.json",
     "test": "pnpm compiler && pnpm aegir test -t node && pnpm aegir test -t browser",
