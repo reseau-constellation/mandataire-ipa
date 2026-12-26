@@ -347,7 +347,7 @@ export abstract class Mandatairifiable extends Callable {
         break;
       }
       case "confirmation":
-        // Important - on utiliser l'id du message de retour
+        // Important - on utilise l'id du message de retour
         this.événementsInternes.emit(message.idRetour, message);
         break;
       default: {
