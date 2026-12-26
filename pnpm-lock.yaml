@@ -41,7 +41,7 @@ importers:
         version: 10.0.1(eslint@10.17.0(supports-color@10.2.2))
       '@helia/libp2p':
         specifier: ^2.2.0
-        version: 2.2.0(supports-color@10.2.2)
+        version: 2.2.1(supports-color@10.2.2)
       '@orbitdb/core':
         specifier: ^4.0.4
         version: 4.0.4
@@ -1247,6 +1247,9 @@ packages:
   '@helia/delegated-routing-client@1.0.7':
     resolution: {integrity: sha512-AqhPwY8libDs4VLVibLGIz0J3MPmTi8Mx0ljEiWdYLhziU82T3AjW10qBQ3oGSDrMd6tA9lEOoviAbPL88y0OQ==}
 
+  '@helia/delegated-routing-client@1.0.8':
+    resolution: {integrity: sha512-JqHdP6Hov7qN27K1UAABqjd8ATZi/uTsIwKiJ5dUek9KN8YZ5wXQMSH5wSZR1r+pi7xdotXkHmb1hfy8C27C/Q==}
+
   '@helia/delegated-routing-v1-http-api-client@9.0.3':
     resolution: {integrity: sha512-vML45tLBo7VVmqmi+EYg24OZZ/VDloYMpStHFfdDptjgf+CiTjrNSqKRCXWhgIFJmciZkOltfKcAKx9LJsRMYg==}
 
@@ -1259,8 +1262,11 @@ packages:
   '@helia/interface@7.1.2':
     resolution: {integrity: sha512-wzbtRy+HbEP4Rn78Uks42U5PwioO12H2y7qiYfTkYM73qGvmmZe4JB34cQqm60fTbWOOBUB09a4coy8o7/x9Uw==}
 
-  '@helia/libp2p@2.2.0':
-    resolution: {integrity: sha512-sgTSPGLhJvORztRU/wfkJddrVrL25bVtWdLbjUXmeOVJVyguwOWWglBLNG+8DKaFRvujObEmoEpizSC8Ub409g==}
+  '@helia/interface@7.1.3':
+    resolution: {integrity: sha512-vPtsNsHlFF2lk5JedkI/o/uPxdehZLq/S5yz43bOiBUSJklCBgOja1NNMv2fX2dBkWozQxZmQErY/OmizCURzQ==}
+
+  '@helia/libp2p@2.2.1':
+    resolution: {integrity: sha512-zWMAUVNxvfIty7Q74gfXK4E/uHx63pVw9S7c6fAGl131u5xnHBVj67YKQJIBSL2MUl4Ib5yfCj0apM+HsyfGZA==}
 
   '@helia/trustless-gateway-client@1.0.9':
     resolution: {integrity: sha512-F1L603wZrs8XBHL2OFlsYfAiVFl0nMfDXejqQxk1vcr4aecoSe/cPYLd3C2XA84n7+7lsl3gBvL/Drs7MEoTUg==}
@@ -7741,7 +7747,7 @@ snapshots:
       '@helia/bitswap': 4.0.22(supports-color@10.2.2)
       '@helia/delegated-routing-client': 1.0.7
       '@helia/delegated-routing-v1-http-api-client': 9.0.3
-      '@helia/libp2p': 2.2.0(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.1(supports-color@10.2.2)
       '@helia/unixfs': 8.0.9(supports-color@10.2.2)
       '@hexagon/base64': 2.0.4
       '@ipld/dag-cbor': 11.0.0
@@ -7863,7 +7869,7 @@ snapshots:
   '@constl/utils-tests@2.3.5(supports-color@10.2.2)':
     dependencies:
       '@helia/bitswap': 4.0.22(supports-color@10.2.2)
-      '@helia/libp2p': 2.2.0(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.1(supports-color@10.2.2)
       '@ipld/dag-cbor': 11.0.0
       '@ipld/dag-json': 12.0.0
       '@libp2p/circuit-relay-v2': 4.2.20
@@ -8430,7 +8436,7 @@ snapshots:
   '@helia/bitswap@4.0.22(supports-color@10.2.2)':
     dependencies:
       '@helia/interface': 7.1.2
-      '@helia/libp2p': 2.2.0(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.1(supports-color@10.2.2)
       '@helia/utils': 3.0.8
       '@libp2p/interface': 3.4.0
       '@libp2p/logger': 6.2.17
@@ -8465,6 +8471,16 @@ snapshots:
     dependencies:
       '@helia/delegated-routing-v1-http-api-client': 9.0.3
       '@helia/interface': 7.1.2
+      '@libp2p/interface': 3.4.0
+      it-first: 3.0.11
+      it-map: 3.1.6
+      multiformats: 14.0.8
+      uint8arrays: 6.1.1
+
+  '@helia/delegated-routing-client@1.0.8':
+    dependencies:
+      '@helia/delegated-routing-v1-http-api-client': 9.0.3
+      '@helia/interface': 7.1.3
       '@libp2p/interface': 3.4.0
       it-first: 3.0.11
       it-map: 3.1.6
@@ -8515,11 +8531,26 @@ snapshots:
       multiformats: 14.0.8
       progress-events: 1.1.0
 
-  '@helia/libp2p@2.2.0(supports-color@10.2.2)':
+  '@helia/interface@7.1.3':
     dependencies:
-      '@helia/delegated-routing-client': 1.0.7
+      '@ipshipyard/crypto': 1.1.0
+      '@ipshipyard/keychain': 1.0.2
+      '@libp2p/interface': 3.4.0
+      '@multiformats/dns': 1.0.15
+      '@multiformats/multiaddr': 13.0.3
+      abort-error: 1.0.2
+      birnam: 1.0.0
+      interface-blockstore: 7.0.1
+      interface-datastore: 10.0.1
+      main-event: 1.0.5
+      multiformats: 14.0.8
+      progress-events: 1.1.0
+
+  '@helia/libp2p@2.2.1(supports-color@10.2.2)':
+    dependencies:
+      '@helia/delegated-routing-client': 1.0.8
       '@helia/delegated-routing-v1-http-api-client': 9.0.3
-      '@helia/interface': 7.1.2
+      '@helia/interface': 7.1.3
       '@ipshipyard/libp2p-auto-tls': 2.0.2(supports-color@10.2.2)
       '@libp2p/autonat': 3.0.35
       '@libp2p/bootstrap': 12.0.41
@@ -9381,7 +9412,7 @@ snapshots:
 
   '@orbitdb/core-types@2.0.0(supports-color@10.2.2)':
     dependencies:
-      '@helia/libp2p': 2.2.0(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.1(supports-color@10.2.2)
       '@libp2p/interface': 3.4.0
       multiformats: 14.0.8
       tiny-typed-emitter: 2.1.0
@@ -9405,7 +9436,7 @@ snapshots:
 
   '@orbitdb/feed-db@2.0.1(supports-color@10.2.2)':
     dependencies:
-      '@helia/libp2p': 2.2.0(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.1(supports-color@10.2.2)
       '@orbitdb/core': 4.0.4
       helia: 7.2.1(supports-color@10.2.2)
       tiny-typed-emitter: 2.1.0
@@ -9417,7 +9448,7 @@ snapshots:
 
   '@orbitdb/nested-db@2.2.0(supports-color@10.2.2)':
     dependencies:
-      '@helia/libp2p': 2.2.0(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.1(supports-color@10.2.2)
       '@orbitdb/core': 4.0.4
       helia: 7.2.1(supports-color@10.2.2)
       it-all: 3.0.11
@@ -12524,7 +12555,7 @@ snapshots:
       '@helia/bitswap': 4.0.22(supports-color@10.2.2)
       '@helia/http': 4.1.1
       '@helia/interface': 7.1.2
-      '@helia/libp2p': 2.2.0(supports-color@10.2.2)
+      '@helia/libp2p': 2.2.1(supports-color@10.2.2)
       '@helia/utils': 3.0.8
       '@ipld/dag-cbor': 11.0.0
       '@ipld/dag-json': 12.0.0
